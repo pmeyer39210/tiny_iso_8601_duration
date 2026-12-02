@@ -25,3 +25,10 @@ print(formatted)  # P3DT4H5M6S
 - Empty strings, bare `P`, and non-string inputs raise `ISO8601DurationError`.
 - Negative timedeltas raise on format, since ISO 8601 durations are non-negative.
 - Fractional seconds, minutes, hours, and days are supported on parse and formatted without trailing zeros on output.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
